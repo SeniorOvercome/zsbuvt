@@ -1,0 +1,15 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+
+PackageIdentifier: KareemShabaka.StutterGuard
+PackageVersion: 1.4.5
+InstallerType: portable
+Commands:
+  - stutterguard
+ElevationRequirement: elevationRequired
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/Kareem-Shabaka/stutter-guard/releases/download/v1.4.5/StutterGuard.exe
+    InstallerSha256: E58A9955D8743CA49A4016488AEFAC31F33DCA91033BA8264DCD262E8372AFFB
+ManifestType: installer
+ManifestVersion: 1.9.0

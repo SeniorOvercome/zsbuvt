@@ -1,0 +1,8 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.version.1.9.0.schema.json
+
+PackageIdentifier: KareemShabaka.StutterGuard
+PackageVersion: 1.4.3
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.9.0

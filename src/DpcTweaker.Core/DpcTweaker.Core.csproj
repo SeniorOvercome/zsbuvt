@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    DPC Latency Tweaker - core engine (detection, tweaks, journal, backups).
+    Plain net10.0 on purpose: it only uses APIs from the shared framework
+    (Registry, P/Invoke, COM via dynamic), so it builds anywhere without NuGet.
+    It only *runs* on Windows.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>DpcTweaker.Core</RootNamespace>
+    <AssemblyName>DpcTweaker.Core</AssemblyName>
+    <Authors>Kareem Shabaka</Authors>
+    <Description>Stutter Guard - core engine (detection, tweaks, journal, backups).</Description>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- A build-provisioned reporting address. The value comes from BuildSecrets.props, which is ignored by
+       git; with that file absent nothing is baked in and the app asks for an address at first use. -->
+  <ItemGroup Condition="'$(StutterGuardReportWebhook)' != ''">
+    <AssemblyMetadata Include="StutterGuard.ReportWebhook" Value="$(StutterGuardReportWebhook)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(StutterGuardFeedbackWebhook)' != ''">
+    <AssemblyMetadata Include="StutterGuard.FeedbackWebhook" Value="$(StutterGuardFeedbackWebhook)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\DpcTimerRes.exe" LogicalName="DpcTimerRes.exe" />
+    <EmbeddedResource Include="Catalog\services.json" LogicalName="services.json" />
+    <EmbeddedResource Include="Catalog\tasks.json" LogicalName="tasks.json" />
+    <EmbeddedResource Include="Catalog\bad_drivers.json" LogicalName="bad_drivers.json" />
+  </ItemGroup>
+
+</Project>

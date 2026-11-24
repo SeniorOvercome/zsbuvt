@@ -1,0 +1,30 @@
+{
+    "version": "1.4.5",
+    "description": "Reversible Windows 10/11 interrupt-affinity and power tuner for game stutter and real-time audio dropouts",
+    "homepage": "https://github.com/Kareem-Shabaka/stutter-guard",
+    "license": "GPL-3.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Kareem-Shabaka/stutter-guard/releases/download/v1.4.5/StutterGuard.exe",
+            "hash": "e58a9955d8743ca49a4016488aefac31f33dca91033ba8264dcd262e8372affb"
+        }
+    },
+    "bin": "StutterGuard.exe",
+    "shortcuts": [
+        [
+            "StutterGuard.exe",
+            "Stutter Guard"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Kareem-Shabaka/stutter-guard/releases/download/v$version/StutterGuard.exe",
+                "hash": {
+                    "url": "$url.sha256"
+                }
+            }
+        }
+    }
+}
